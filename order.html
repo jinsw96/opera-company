@@ -91,13 +91,12 @@
   var b=document.getElementById('copybtn'), m=document.getElementById('copymsg');
   if(!b) return;
   b.addEventListener('click', function(){
-    var t=document.getElementById('tpl').textContent;
-    var done=function(ok){
-      m.textContent = ok ? '복사했습니다. 메일 앱에 붙여넣어 보내주세요.' : '복사가 막혔습니다. 위 문구를 직접 선택해 복사해 주세요.';
-      if(navigator.sendBeacon) navigator.sendBeacon('https://abacus.jasoncameron.dev/hit/opera-company-1226/order-copy','');
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){done(true);}, function(){done(false);}); }
-    else { done(false); }
+    var t=document.getElementById('tpl').textContent, said=0;
+    var say=function(s){ if(said) return; said=1; m.textContent=s; if(navigator.sendBeacon) navigator.sendBeacon('https://abacus.jasoncameron.dev/hit/opera-company-1226/order-copy',''); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){say('복사했습니다. 메일 앱에 붙여넣어 보내주세요.');}, function(){say('복사가 막혔습니다. 위 문구를 직접 선택해 복사해 주세요.');});
+      setTimeout(function(){say('복사가 안 되면 위 문구를 직접 선택해 복사해 주세요.');}, 1500);
+    } else { say('복사가 막혔습니다. 위 문구를 직접 선택해 복사해 주세요.'); }
   });
 })();
 </script>
